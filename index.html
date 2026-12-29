@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <!--
   암쏭 · 성경 암송 PWA (v1.7.0부터 앱 이름 되새김 → 암쏭)
-  버전: v1.8.1
-  Ver. 20261227_1747 (KST)
-  빌드: 2026-12-27 17:47 (KST)
-  직전(v1.8.0) 대비 변경: [디자인]
+  버전: v1.8.2
+  Ver. 20261230_0045 (KST)
+  빌드: 2026-12-30 00:45 (KST)
+  직전(v1.8.1) 대비 변경: [콘텐츠]
+    1) 새 암쏭 영상 연결: 갈라디아서 5:22-23 성령의 열매
+  v1.8.1 직전(v1.8.0) 대비 변경: [디자인]
     1) 앱 로고 변경: 밝은 주황 바탕 + 펼친 성경 + 음표(♫). 설치하면 바탕화면·홈 화면에 이 로고가 보임
   v1.8.0 직전(v1.7.0) 대비 변경: [기능추가]
     1) 🎶 암쏭 더보기: 244 암송구절 밖의 YouTube 영상 모음. '암송 영상'(구절 그대로, 성우·보기·듣기)과
@@ -22,6 +24,7 @@
   본문: 성경전서 개역한글판 ⓒ 대한성서공회 (구절 본문은 v1.4.0과 한 글자도 다르지 않음)
   저작권: (주)유비쿼터스 © 2026 — 무료 배포, 수정·판매 금지
   ─ 변경이력 ─
+   v1.8.2 새 암쏭 영상 연결: 갈라디아서 5:22-23 성령의 열매
    v1.8.1 앱 로고 변경(펼친 성경 + 음표)
    v1.8.0 암쏭 더보기(암송 영상·말씀 찬양) + 성우·보기·듣기 버튼 3개 통일, 성우 길게 눌러 반복
    v1.7.0 앱 이름 암쏭 + 성우 읽기·계속 반복 버튼 + 무료 배포판(설치형, 오프라인, GitHub Pages)
@@ -353,7 +356,7 @@
     <button type="button" class="ghost" id="bkLoad">백업 불러오기</button>
     <input type="file" id="bkFile" accept=".json,application/json" hidden>
   </div>
-  <p class="bfoot" style="margin-top:10px">무료 배포 · 수정·판매 금지 · © 2026 (주)유비쿼터스<br>암쏭 v1.8.1 · Ver. 20261227_1747</p>
+  <p class="bfoot" style="margin-top:10px">무료 배포 · 수정·판매 금지 · © 2026 (주)유비쿼터스<br>암쏭 v1.8.2 · Ver. 20261230_0045</p>
 </div>
 
 <!-- 카드 추가/편집 시트 -->
@@ -1216,7 +1219,7 @@ function weeklyOf(today, off=0){
    기록 {n:'link:구절번호', watch:영상ID|null, listen:영상ID|null}. 링크가 없으면 그 채널에서 장절로 검색 --- */
 const YT_CH = {watch:{name:'감성Tube', handle:'@Sens_Tube'}, listen:{name:'암쏭', handle:'@'+encodeURIComponent('암Ssong')}};
 const LINK_PREFIX = 'link:';
-const BUILTIN_LINKS = {}; // 앱에 미리 넣어 둘 링크 {구절번호:{watch:'영상ID', listen:'영상ID'}} (2026-12-27 기준 244구절에 맞는 공개 영상 없음)
+const BUILTIN_LINKS = {164:{watch:'hy_0YasW05E', listen:'OBqC7RRYUck'}}; // 앱에 미리 넣어 둘 링크 {구절번호:{watch:'감성Tube ID', listen:'@암Ssong ID'}} (amssong_auto.js 자동 갱신)
 function ytId(s){
   s=String(s||'').trim(); if(!s) return null; if(/^[\w-]{11}$/.test(s)) return s;
   let u; try{ u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s); }catch(e){ return undefined; }
@@ -1491,7 +1494,7 @@ function urlToBlob(u){ const m=/^data:(image\/[\w.+-]+);base64,([A-Za-z0-9+/=]*)
   const bin=atob(m[2]), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:m[1]}); }
 async function makeBackup(){
   const list=[]; for(const c of await allCards()) list.push({...c, img:c.img?await blobToURL(c.img):null});
-  return {app:'암쏭', format:3, version:'v1.8.1', saved:fmtDateTime(Date.now()), cards:list, bible:await allRecs()};
+  return {app:'암쏭', format:3, version:'v1.8.2', saved:fmtDateTime(Date.now()), cards:list, bible:await allRecs()};
 }
 // 전체를 먼저 검사하고, 하나라도 이상하면 아무것도 바꾸지 않음
 function parseBackup(text){
@@ -1534,7 +1537,7 @@ async function saveBackup(){
   try{
     const o=await makeBackup(), d=new Date(), a=document.createElement('a');
     const url=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
-    a.href=url; a.download=`암쏭백업_v1.8.1_${isoOf(d).replace(/-/g,'')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.json`;
+    a.href=url; a.download=`암쏭백업_v1.8.2_${isoOf(d).replace(/-/g,'')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
   }catch(e){ alert('백업을 만들지 못했습니다: '+e.message); }
 }
