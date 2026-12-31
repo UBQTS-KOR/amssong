@@ -1,6 +1,6 @@
-// 암쏭 오프라인 실행 (v1.8.2, Ver. 20261230_0045)
+// 암쏭 오프라인 실행 (v1.8.3, Ver. 20261231_1140)
 // 화면(index.html)은 인터넷이 되면 새 버전을 받고, 안 되면 저장해 둔 것으로 엽니다.
-const CACHE = 'amssong-20261230_0045';
+const CACHE = 'amssong-20261231_1140';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

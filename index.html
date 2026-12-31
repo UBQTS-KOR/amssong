@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <!--
   암쏭 · 성경 암송 PWA (v1.7.0부터 앱 이름 되새김 → 암쏭)
-  버전: v1.8.2
-  Ver. 20261230_0045 (KST)
-  빌드: 2026-12-30 00:45 (KST)
-  직전(v1.8.1) 대비 변경: [콘텐츠]
+  버전: v1.8.3
+  Ver. 20261231_1140 (KST)
+  빌드: 2026-12-31 11:40 (KST)
+  직전(v1.8.2) 대비 변경: [콘텐츠]
+    1) 새 암쏭 영상 연결: 다니엘 12:10 연단 속에 감춰진 지혜 / 전도서 12:1, 7 너의 창조자를 기억하라
+  v1.8.2 직전(v1.8.1) 대비 변경: [콘텐츠]
     1) 새 암쏭 영상 연결: 갈라디아서 5:22-23 성령의 열매
   v1.8.1 직전(v1.8.0) 대비 변경: [디자인]
     1) 앱 로고 변경: 밝은 주황 바탕 + 펼친 성경 + 음표(♫). 설치하면 바탕화면·홈 화면에 이 로고가 보임
@@ -24,6 +26,7 @@
   본문: 성경전서 개역한글판 ⓒ 대한성서공회 (구절 본문은 v1.4.0과 한 글자도 다르지 않음)
   저작권: (주)유비쿼터스 © 2026 — 무료 배포, 수정·판매 금지
   ─ 변경이력 ─
+   v1.8.3 새 암쏭 영상 연결: 다니엘 12:10 연단 속에 감춰진 지혜 / 전도서 12:1, 7 너의 창조자를 기억하라
    v1.8.2 새 암쏭 영상 연결: 갈라디아서 5:22-23 성령의 열매
    v1.8.1 앱 로고 변경(펼친 성경 + 음표)
    v1.8.0 암쏭 더보기(암송 영상·말씀 찬양) + 성우·보기·듣기 버튼 3개 통일, 성우 길게 눌러 반복
@@ -356,7 +359,7 @@
     <button type="button" class="ghost" id="bkLoad">백업 불러오기</button>
     <input type="file" id="bkFile" accept=".json,application/json" hidden>
   </div>
-  <p class="bfoot" style="margin-top:10px">무료 배포 · 수정·판매 금지 · © 2026 (주)유비쿼터스<br>암쏭 v1.8.2 · Ver. 20261230_0045</p>
+  <p class="bfoot" style="margin-top:10px">무료 배포 · 수정·판매 금지 · © 2026 (주)유비쿼터스<br>암쏭 v1.8.3 · Ver. 20261231_1140</p>
 </div>
 
 <!-- 카드 추가/편집 시트 -->
@@ -1289,10 +1292,10 @@ function fillTools(box, v, {tts=true}={}){
    본문은 대한성서공회 개역한글(HAN)과 대조함 (2026-12-27) --- */
 const EXTRA = [ // @@EXTRA-START
   {n:'x1', kind:'verse', ref:'전도서 12:1, 7', kor:'전도서 십이 장 일 절, 칠 절', title:'너의 창조자를 기억하라', date:'2026-12-20',
-   watch:'tCIp5pK2A6w', listen:null,
+   watch:'tCIp5pK2A6w', listen:'ywf4o40aV-Y',
    lines:['너는 청년의 때 곧 곤고한 날이 이르기 전, 나는 아무 낙이 없다고 할 해가 가깝기 전에 너의 창조자를 기억하라', '흙은 여전히 땅으로 돌아가고 신은 그 주신 하나님께로 돌아가기 전에 기억하라'], nums:[1,7]},
   {n:'x2', kind:'verse', ref:'다니엘 12:10', kor:'다니엘 십이 장 십 절', title:'연단 속에 감춰진 지혜', date:'2026-12-19',
-   watch:'ZAcNWb9NchI', listen:null,
+   watch:'ZAcNWb9NchI', listen:'VMNayDr-g50',
    lines:['많은 사람이 연단을 받아 스스로 정결케 하며 희게 할 것이나 악한 사람은 악을 행하리니 악한 자는 아무도 깨닫지 못하되 오직 지혜 있는 자는 깨달으리라'], nums:[10]},
 ]; // @@EXTRA-END
 EXTRA.forEach(e=>{ e.text=e.lines.join(' '); });
@@ -1494,7 +1497,7 @@ function urlToBlob(u){ const m=/^data:(image\/[\w.+-]+);base64,([A-Za-z0-9+/=]*)
   const bin=atob(m[2]), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:m[1]}); }
 async function makeBackup(){
   const list=[]; for(const c of await allCards()) list.push({...c, img:c.img?await blobToURL(c.img):null});
-  return {app:'암쏭', format:3, version:'v1.8.2', saved:fmtDateTime(Date.now()), cards:list, bible:await allRecs()};
+  return {app:'암쏭', format:3, version:'v1.8.3', saved:fmtDateTime(Date.now()), cards:list, bible:await allRecs()};
 }
 // 전체를 먼저 검사하고, 하나라도 이상하면 아무것도 바꾸지 않음
 function parseBackup(text){
@@ -1537,7 +1540,7 @@ async function saveBackup(){
   try{
     const o=await makeBackup(), d=new Date(), a=document.createElement('a');
     const url=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));
-    a.href=url; a.download=`암쏭백업_v1.8.2_${isoOf(d).replace(/-/g,'')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.json`;
+    a.href=url; a.download=`암쏭백업_v1.8.3_${isoOf(d).replace(/-/g,'')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
   }catch(e){ alert('백업을 만들지 못했습니다: '+e.message); }
 }
